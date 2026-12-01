@@ -10,6 +10,11 @@ const messages = [
 indexRouter.get("/", (req, res) => {
   res.render("index", { messages: messages });
 });
+
+//new message route
+indexRouter.get("/new", (req, res) => {
+  res.render("new", { messages: messages });
+});
 indexRouter.post("/new", (req, res) => {
   const fullName = req.body.name;
   const msg = req.body.message;

@@ -17,7 +17,6 @@ app.set("view engine", "ejs");
 
 //Routers
 app.use("/", indexRouter);
-app.use("/new", messageRouter);
 
 //Start server
 app.listen(port, (error) => {
