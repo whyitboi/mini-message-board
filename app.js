@@ -1,7 +1,6 @@
 import express from "express";
 import { CustomNotFoundError } from "./errors/CustomNotFoundErrors.js";
 import { indexRouter } from "./routes/indexRouter.js";
-import { messageRouter } from "./routes/messageRouter.js";
 import path from "node:path";
 
 const port = process.env.PORT_ENV ?? 8080;
@@ -10,6 +9,10 @@ const app = express();
 const assetPath = path.join(import.meta.dirname, "public");
 app.use(express.static(assetPath));
 app.use(express.urlencoded({ extended: true }));
+app.locals.links = [
+  { href: "/", text: "Home" },
+  { href: "/new", text: "New message" },
+];
 
 //Views setting
 app.set("views", path.join(import.meta.dirname, "views"));

@@ -13,7 +13,12 @@ indexRouter.get("/", (req, res) => {
 
 //new message route
 indexRouter.get("/new", (req, res) => {
-  res.render("new", { messages: messages });
+  const page = req.app.locals.links.find((link) => link.href === "/new");
+  res.render("new", {
+    title: page.text,
+    messages: messages,
+    links: req.app.locals.links,
+  });
 });
 indexRouter.post("/new", (req, res) => {
   const fullName = req.body.name;
