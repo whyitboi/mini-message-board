@@ -18,4 +18,6 @@ indexRouter.get("/new", (req, res) => {
 indexRouter.post("/new", (req, res) => {
   const fullName = req.body.name;
   const msg = req.body.message;
+  messages.push({ user: fullName, text: msg, added: new Date() });
+  res.redirect("/");
 });
