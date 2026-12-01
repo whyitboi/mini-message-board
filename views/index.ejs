@@ -1,5 +1,11 @@
-<%- include('components/header', {links: links})%>
 <main>
-  <p>main body</p>
+  <ul>
+    <% for(const message of messages) {%>
+    <li>
+      <h3><%= message.user%></h3>
+      <p><%= message.text%></p>
+      <time><%= message.added%></time>
+    </li>
+    <%}%>
+  </ul>
 </main>
-<%- include('components/footer', {links: links})%>
