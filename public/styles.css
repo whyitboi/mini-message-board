@@ -1,10 +1,3 @@
-/* Mini Message Board
-   Same principles as Memory Card and FakeStore: calm neutral page,
-   white cards, one accent colour used sparingly, soft highlight,
-   visible focus, 44px touch targets, reduced motion respected.
-   Contrast (WCAG): ink on card 16.8:1, muted on card 7.7:1,
-   accent on page 5.8:1, white on accent 6.3:1 (7.9:1 on hover),
-   input border 4.8:1, accent on highlight 5.6:1. */
 :root {
   --page: #f6f6fb;
   --card: #ffffff;
