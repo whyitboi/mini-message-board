@@ -9,6 +9,7 @@ const app = express();
 const assetPath = path.join(import.meta.dirname, "public");
 app.use(express.static(assetPath));
 app.use(express.urlencoded({ extended: true }));
+
 app.locals.links = [
   { href: "/", text: "Home" },
   { href: "/new", text: "New message" },

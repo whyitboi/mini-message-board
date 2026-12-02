@@ -1,9 +1,8 @@
 body {
-  color: orangered;
+  list-style: none;
 }
 a {
-  text-decoration: none;
-  list-style: none;
+  color: brown;
 }
 ul {
   list-style: none;

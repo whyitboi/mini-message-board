@@ -1,11 +1,15 @@
 <!-- prettier-ignore -->
 <html>
   <head>
+    <link rel="stylesheet" href="/styles.css" />
     <title><%= title%> Page</title>
   </head>
   <body>
     <header>
-      <nav>
+      <% if(title === 'Home'){%>
+        <h1>Mini Message Board</h1>
+        <%}%>
+            <nav>
         <ul>
           <%for(const link of links){%>
           <li>

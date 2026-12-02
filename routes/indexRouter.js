@@ -9,7 +9,7 @@ const messages = [
 
 indexRouter.get("/", (req, res) => {
   const page = req.app.locals.links.find((link) => link.text === "Home");
-  res.render("/", {
+  res.render("index", {
     title: page.text,
     messages: messages,
     links: req.app.locals.links,
