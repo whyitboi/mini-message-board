@@ -1,13 +1,14 @@
-<%- include('components/header', {links: links})%>
+<%- include('components/header', {})%>
 <main>
   <ul>
-    <% for(const message of messages) {%>
+    <% messages.forEach((message, index)=>{%>
     <li>
       <h3><%= message.user%></h3>
       <p><%= message.text%></p>
-      <time><%= message.added%></time>
+      <time><%= message.added.toLocaleString()%></time>
+      <a href="/messages/<%= index%>">Open</a>
     </li>
-    <%}%>
+    <%})%>
   </ul>
 </main>
 <%- include('components/footer', {})%>

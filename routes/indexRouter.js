@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { CustomNotFoundError } from "../errors/CustomNotFoundErrors.js";
 
 export const indexRouter = Router();
 
@@ -12,19 +13,26 @@ indexRouter.get("/", (req, res) => {
   res.render("index", {
     title: page.text,
     messages: messages,
-    links: req.app.locals.links,
   });
 });
 
-//new message route
+//Open message details
+indexRouter.get("/messages/:messageId", (req, res) => {
+  const message = messages[Number(req.params.messageId)];
+  if (!message) throw new CustomNotFoundError("Message not found");
+  res.render("message", { title: "Message details", message: message });
+});
+
+//New message
+//crate new message
 indexRouter.get("/new", (req, res) => {
   const page = req.app.locals.links.find((link) => link.href === "/new");
   res.render("new", {
     title: page.text,
     messages: messages,
-    links: req.app.locals.links,
   });
 });
+//submit new message
 indexRouter.post("/new", (req, res) => {
   const fullName = req.body.name;
   const msg = req.body.message;

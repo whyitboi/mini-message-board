@@ -1,0 +1,9 @@
+<%- include('components/header', {})%>
+<main>
+  <article>
+    <h2><%= message.user%></h2>
+    <p><%= message.text%></p>
+    <time><%= message.added.toLocaleString()%></time>
+  </article>
+</main>
+<%- include('components/footer', {})%>
