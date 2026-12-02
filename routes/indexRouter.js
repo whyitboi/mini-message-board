@@ -29,7 +29,6 @@ indexRouter.get("/new", (req, res) => {
   const page = req.app.locals.links.find((link) => link.href === "/new");
   res.render("new", {
     title: page.text,
-    messages: messages,
   });
 });
 //submit new message
