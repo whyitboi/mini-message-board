@@ -51,7 +51,7 @@ a {
   outline-offset: 3px;
 }
 
-/* ---------- Header and navigation ---------- */
+/*Header and navigation*/
 header {
   display: flex;
   flex-wrap: wrap;
@@ -101,7 +101,7 @@ nav a[aria-current="page"] {
   color: var(--accent-dark);
 }
 
-/* ---------- Main content ---------- */
+/*Main content*/
 main {
   flex: 1;
   width: min(100% - 2rem, var(--content));
@@ -197,7 +197,7 @@ article p {
   overflow-wrap: anywhere;
 }
 
-/* ---------- New message form ---------- */
+/*New message form*/
 form {
   display: grid;
   gap: 1.25rem;
@@ -265,7 +265,7 @@ button:hover {
   transform: translateY(-2px);
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 footer {
   padding: 1.25rem 1rem;
   text-align: center;
@@ -279,7 +279,7 @@ footer:empty {
   padding: 0.5rem;
 }
 
-/* ---------- Small screens ---------- */
+/*Small screens*/
 @media (max-width: 30rem) {
   nav {
     margin-left: 0;

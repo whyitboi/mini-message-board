@@ -1,11 +1,4 @@
-/* whyitboi signature
-   A reusable "by whyitboi" credit: lion cutout + wordmark.
-   - Colours come from the bead in the lion's mane.
-   - The text uses the surrounding text colour (currentColor),
-     so it fits light and dark footers alike.
-   - The lion is a transparent cutout, so the page colour shows
-     around it on any background.
-   - The tricolour stripe is decorative only. */
+/* whyitboi signature*/
 .whyitboi-signature {
   --wib-red: #c2402f;
   --wib-gold: #efc94c;
