@@ -1,4 +1,5 @@
 import express from "express";
+import { format } from "date-fns";
 import { CustomNotFoundError } from "./errors/CustomNotFoundErrors.js";
 import { indexRouter } from "./routes/indexRouter.js";
 import path from "node:path";
@@ -10,6 +11,7 @@ const assetPath = path.join(import.meta.dirname, "public");
 app.use(express.static(assetPath));
 app.use(express.urlencoded({ extended: true }));
 
+app.locals.formatDate = (date) => format(date, "dd MMM yyyy h:m a");
 app.locals.links = [
   { href: "/", text: "Home" },
   { href: "/new", text: "New message" },
