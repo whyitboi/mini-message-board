@@ -1,11 +1,12 @@
 {
-  "name": "express",
+  "name": "mini-message-board",
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "watch": "node --watch app.js",
+    "dev": "node --env-file=.env --watch app.js",
+    "seed": "node --env-file=.env db/populate.js",
     "test": "node --test"
   },
   "repository": {
