@@ -27,13 +27,14 @@ export const getMessages = async (req, res) => {
 export const getMessageById = async (req, res) => {
   const id = req.params.messageId;
   const message = await db.getMessagesById(id);
-  if (!message) throw new CustomNotFoundError("Message not Found");
+  if (!message || !Number.isInteger(id))
+    throw new CustomNotFoundError("Message not Found");
   res.render("message", { title: "Messages details", message });
 };
 
 //New message
 //Get new message
-export const getNewMessage = async (req, res) => {
+export const getNewMessage = (req, res) => {
   const page = req.app.locals.links.find((link) => link.href === "/new");
   res.render("new", {
     title: page.text,
@@ -49,9 +50,9 @@ export const postNewMessage = [
 
     if (!errors.isEmpty()) {
       return res.status(400).render("new", {
-        title: "New message",
+        title: page.text,
         errors: errors.array(),
-        user: req.body.name,
+        username: req.body.name,
         text: req.body.message,
       });
     }

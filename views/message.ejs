@@ -2,9 +2,9 @@
 <main>
   <h2><%= title%></h2>
   <article>
-    <h2><%= message.username%></h2>
+    <h3><%= message.username%></h2>
     <p><%= message.text%></p>
-    <time><%= message.added.toLocaleString()%></time>
+    <time><%= formatDate(message.added) %></time>
   </article>
 </main>
 <%- include('components/footer', {})%>
