@@ -1,28 +1,33 @@
 import { pool } from "./pool.js";
 
 export async function getAllMessages() {
-  const { rows } = await pool.query("SELECT * FROM messages");
+  const { rows } = await pool.query(
+    "SELECT * FROM messages ORDER BY added DESC",
+  );
   return rows;
 }
 
-export async function getMessaagesById(id) {
+export async function getMessagesById(id) {
   const { rows } = await pool.query("SELECT * FROM messages WHERE id = $1", [
     id,
   ]);
-  return rows;
+  //this returns the first element of the rows array
+  //which will be undefined if no message is found
+  //important for error check in messageController
+  return rows[0];
 }
 
 export async function insertMessage(username, message) {
-  await pool.query(
-    "INSERT INTO messages (username, text, added) VALUES ( $1, $2, TIMESTAMPTZ NOW()",
-    [username, message],
-  );
+  await pool.query("INSERT INTO messages (username, text) VALUES ( $1, $2)", [
+    username,
+    message,
+  ]);
 }
 
 export async function searchUserMessages(username) {
   const { rows } = await pool.query(
-    "SELECT text FROM messages WHERE username LIKE $1",
-    [username],
+    "SELECT text FROM messages WHERE username ILIKE $1",
+    [`%${username}%`],
   );
   return rows;
 }

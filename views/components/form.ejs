@@ -2,11 +2,18 @@
   <fieldset>
     <label for="name">
       Full name
-      <input type="text" name="name" id="name" required />
+      <input
+        type="text"
+        name="name"
+        id="name"
+        value='<%= locals.username ?? "" %>'
+        required
+      />
     </label>
     <label for="message">
       Message
-      <textarea name="message" id="message" required></textarea>
+      <textarea name="message" id="message" required>
+<%= locals.text ?? "" %></textarea>
     </label>
   </fieldset>
 

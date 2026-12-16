@@ -2,12 +2,13 @@ import * as db from "../db/queries.js";
 import { validationResult, matchedData, body } from "express-validator";
 import { CustomNotFoundError } from "../errors/CustomNotFoundErrors.js";
 
-const validateNewMesssage = [
+const validateNewMessage = [
   body("name")
     .trim()
     .notEmpty()
     .withMessage(`Name cannot be empty`)
-    .isLength({ min: 3, max: 10 }),
+    .isLength({ min: 3, max: 20 })
+    .withMessage("Name must be between 3-20 characters long"),
   body("message")
     .trim()
     .notEmpty()
@@ -24,16 +25,24 @@ export const getMessages = async (req, res) => {
 
 //Open message details
 export const getMessageById = async (req, res) => {
-  const id = req.query;
-  const message = await db.getMessaagesById(id);
-  if (!message) throw new CustomNotFoundError("Messge not Found");
+  const id = req.params.messageId;
+  const message = await db.getMessagesById(id);
+  if (!message) throw new CustomNotFoundError("Message not Found");
   res.render("message", { title: "Messages details", message });
 };
 
 //New message
-//crate new message
-export const addNewMessage = [
-  validateNewMesssage,
+//Get new message
+export const getNewMessage = async (req, res) => {
+  const page = req.app.locals.links.find((link) => link.href === "/new");
+  res.render("new", {
+    title: page.text,
+  });
+};
+
+//Post new message
+export const postNewMessage = [
+  validateNewMessage,
   async (req, res) => {
     const page = req.app.locals.links.find((link) => link.href === "/new");
     const errors = validationResult(req);

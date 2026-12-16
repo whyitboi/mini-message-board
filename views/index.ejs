@@ -1,14 +1,14 @@
 <%- include('components/header', {})%>
 <main>
   <ul>
-    <% messages.forEach((message, index)=>{%>
+    <% messages.forEach((message)=>{%>
     <li>
-      <h3><%= message.user%></h3>
+      <h3><%= message.username%></h3>
       <p><%= message.text%></p>
       <time datetime="<%= message.added.toISOString() %>"
         ><%= formatDate(message.added)%></time
       >
-      <a href="/messages/<%= index%>">Open</a>
+      <a href="/messages/<%= message.id%>">Open</a>
     </li>
     <%})%>
   </ul>

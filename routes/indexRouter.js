@@ -10,12 +10,5 @@ indexRouter.get("/", messageController.getMessages);
 indexRouter.get("/messages/:messageId", messageController.getMessageById);
 
 //New message
-//crate new message
-indexRouter.get("/new", (req, res) => {
-  const page = req.app.locals.links.find((link) => link.href === "/new");
-  res.render("new", {
-    title: page.text,
-  });
-});
-//submit new message
-indexRouter.post("/new", messageController.addNewMessage);
+indexRouter.get("/new", messageController.getNewMessage);
+indexRouter.post("/new", messageController.postNewMessage);

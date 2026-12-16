@@ -1,7 +1,8 @@
 <%- include('components/header', {})%>
 <main>
+  <h2><%= title%></h2>
   <article>
-    <h2><%= message.user%></h2>
+    <h2><%= message.username%></h2>
     <p><%= message.text%></p>
     <time><%= message.added.toLocaleString()%></time>
   </article>

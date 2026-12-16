@@ -5,14 +5,14 @@ import { CustomNotFoundError } from "./errors/CustomNotFoundErrors.js";
 import { indexRouter } from "./routes/indexRouter.js";
 import path from "node:path";
 
-const port = process.env.PORT_ENV ?? 8080;
+const port = process.env.PORT ?? 8080;
 const hostName = "localhost";
 const app = express();
 const assetPath = path.join(import.meta.dirname, "public");
 app.use(express.static(assetPath));
 app.use(express.urlencoded({ extended: true }));
 
-app.locals.formatDate = (date) => format(date, "dd MMM yyyy h:m a");
+app.locals.formatDate = (date) => format(date, "dd MMM yyyy h:mm a");
 
 //nav links
 app.locals.links = [
