@@ -13,6 +13,8 @@ app.use(express.static(assetPath));
 app.use(express.urlencoded({ extended: true }));
 
 app.locals.formatDate = (date) => format(date, "dd MMM yyyy h:m a");
+
+//nav links
 app.locals.links = [
   { href: "/", text: "Home" },
   { href: "/new", text: "New message" },

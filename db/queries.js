@@ -1,4 +1,4 @@
-import { pool } from "./pool";
+import { pool } from "./pool.js";
 
 export async function getAllMessages() {
   const { rows } = await pool.query("SELECT * FROM messages");
@@ -12,7 +12,7 @@ export async function getMessaagesById(id) {
   return rows;
 }
 
-export async function insertMessages(username, message) {
+export async function insertMessage(username, message) {
   await pool.query(
     "INSERT INTO messages (username, text, added) VALUES ( $1, $2, TIMESTAMPTZ NOW()",
     [username, message],
