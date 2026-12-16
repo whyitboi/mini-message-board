@@ -25,10 +25,11 @@ export const getMessages = async (req, res) => {
 
 //Open message details
 export const getMessageById = async (req, res) => {
-  const id = req.params.messageId;
+  const id = Number(req.params.messageId);
+  if (!Number.isInteger(id)) throw new CustomNotFoundError("Message not Found");
+
   const message = await db.getMessagesById(id);
-  if (!message || !Number.isInteger(id))
-    throw new CustomNotFoundError("Message not Found");
+  if (!message) throw new CustomNotFoundError("Message not Found");
   res.render("message", { title: "Messages details", message });
 };
 
