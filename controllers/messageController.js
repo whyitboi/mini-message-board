@@ -16,8 +16,9 @@ const validateNewMessage = [
     .isLength({ min: 4, max: 600 })
     .withMessage("Message must be 4-600 characters long"),
 ];
+const MAX_INT = 2147483647;
 const validateMessageId = [
-  param("messageId").isInt({ min: 1, max: 2147 }).toInt(),
+  param("messageId").isInt({ min: 1, max: MAX_INT }).toInt(),
 ];
 
 export const getMessages = async (req, res) => {
