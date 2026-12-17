@@ -46,7 +46,7 @@ export const getMessageById = [
     }
     const { messageId } = matchedData(req);
     const message = await db.getMessagesById(messageId);
-    if (!message) throw new CustomNotFoundError("Message not Found");
+    if (!message) throw new CustomNotFoundError("Message not found");
     res.render("message", { title: "Messages details", message });
   },
 ];

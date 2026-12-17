@@ -1,5 +1,4 @@
 import { Router } from "express";
-import { CustomNotFoundError } from "../errors/CustomNotFoundErrors.js";
 import * as messageController from "../controllers/messageController.js";
 
 export const indexRouter = Router();
