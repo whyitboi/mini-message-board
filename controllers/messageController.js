@@ -35,28 +35,16 @@ export const getNewMessage = (req, res) => {
   });
 };
 
-//Open message details
-/*export const getMessageById = async (req, res) => {
-  const id = Number(req.params.messageId);
-  if (!Number.isInteger(id) || id < 1 || id > 2147)
-    throw new CustomNotFoundError("Message not Found");
-
-  const message = await db.getMessagesById(id);
-  if (!message) throw new CustomNotFoundError("Message not Found");
-  res.render("message", { title: "Messages details", message });
-};*/
-
 //Open message details Using express validator
 export const getMessageById = [
   validateMessageId,
   async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      console.log(param("messageId"));
       throw new CustomNotFoundError("Message not found");
     }
-    const { id } = matchedData(req);
-    const message = await db.getMessagesById(id);
+    const { messageId } = matchedData(req);
+    const message = await db.getMessagesById(messageId);
     if (!message) throw new CustomNotFoundError("Message not Found");
     res.render("message", { title: "Messages details", message });
   },
