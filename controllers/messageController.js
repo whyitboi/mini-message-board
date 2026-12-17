@@ -1,5 +1,5 @@
 import * as db from "../db/queries.js";
-import { validationResult, matchedData, body } from "express-validator";
+import { validationResult, matchedData, body, param } from "express-validator";
 import { CustomNotFoundError } from "../errors/CustomNotFoundErrors.js";
 
 const validateNewMessage = [
@@ -16,21 +16,14 @@ const validateNewMessage = [
     .isLength({ min: 4, max: 600 })
     .withMessage("Message must be 4-600 characters long"),
 ];
+const validateMessageId = [
+  param("messageId").isInt({ min: 1, max: 2147 }).toInt(),
+];
 
 export const getMessages = async (req, res) => {
   const page = req.app.locals.links.find((link) => link.text === "Home");
   const messages = await db.getAllMessages();
   res.render("index", { title: page.text, messages });
-};
-
-//Open message details
-export const getMessageById = async (req, res) => {
-  const id = Number(req.params.messageId);
-  if (!Number.isInteger(id)) throw new CustomNotFoundError("Message not Found");
-
-  const message = await db.getMessagesById(id);
-  if (!message) throw new CustomNotFoundError("Message not Found");
-  res.render("message", { title: "Messages details", message });
 };
 
 //New message
@@ -41,6 +34,33 @@ export const getNewMessage = (req, res) => {
     title: page.text,
   });
 };
+
+//Open message details
+/*export const getMessageById = async (req, res) => {
+  const id = Number(req.params.messageId);
+  if (!Number.isInteger(id) || id < 1 || id > 2147)
+    throw new CustomNotFoundError("Message not Found");
+
+  const message = await db.getMessagesById(id);
+  if (!message) throw new CustomNotFoundError("Message not Found");
+  res.render("message", { title: "Messages details", message });
+};*/
+
+//Open message details Using express validator
+export const getMessageById = [
+  validateMessageId,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      console.log(param("messageId"));
+      throw new CustomNotFoundError("Message not found");
+    }
+    const { id } = matchedData(req);
+    const message = await db.getMessagesById(id);
+    if (!message) throw new CustomNotFoundError("Message not Found");
+    res.render("message", { title: "Messages details", message });
+  },
+];
 
 //Post new message
 export const postNewMessage = [

@@ -6,13 +6,21 @@
         type="text"
         name="name"
         id="name"
+        min="3"
+        max="20"
         value='<%= locals.username ?? "" %>'
         required
       />
     </label>
     <label for="message">
       Message
-      <textarea name="message" id="message" required>
+      <textarea
+        name="message"
+        id="message"
+        minlength="4"
+        maxlength="600"
+        required
+      >
 <%= locals.text ?? "" %></textarea>
     </label>
   </fieldset>

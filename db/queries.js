@@ -24,10 +24,11 @@ export async function insertMessage(username, message) {
   ]);
 }
 
-export async function searchUserMessages(username) {
+//Search query
+/*export async function searchUserMessages(username) {
   const { rows } = await pool.query(
     "SELECT text FROM messages WHERE username ILIKE $1",
     [`%${username}%`],
   );
   return rows;
-}
+}*/
